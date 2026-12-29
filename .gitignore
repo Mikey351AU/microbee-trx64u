@@ -1,0 +1,19 @@
+# build products
+/host/
+/build/
+/sdk/
+/.cache/
+.Xil/
+*.jou
+*.log
+*.str
+__pycache__/
+*.cor
+# never in this repository: ROMs, disk and tape images
+*.rom
+*.bin
+*.dsk
+*.ss8
+*.ds8
+*.tap
+%SystemDrive%/
