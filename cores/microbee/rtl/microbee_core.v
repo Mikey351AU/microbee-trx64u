@@ -227,7 +227,7 @@ module microbee_core #(
 	output      [7:0] B,
 
 	// Audio - the PIO's port B bit 6 speaker (M5)
-	output signed [15:0] audio,
+	output signed [17:0] audio,
 
 	// From the model table, so the caller can hide disk options on a machine
 	// that has no controller rather than duplicating the table.
@@ -1222,12 +1222,17 @@ assign ser_tx = pio_b_dir[5] | pio_b_out[5];   // MEGA65 port
 // because a load takes minutes against a static screen and the sound is the
 // only sign the machine is working - without it users think it has hung. That
 // is why the OSD default is On.
-wire signed [15:0] spk_level  = speaker ? 16'sd6000 : -16'sd6000;
-wire signed [15:0] tape_level = (tape_playing & tape_audio_en)
-                              ? (cass_in ? 16'sd750 : -16'sd750) : 16'sd0;
-
-// TREX: + the BeeThoven, 0 .. 6120, + the SN76489, +-3060: at most +-15930, which the doubling in mbee_core.v keeps inside 16 bits
-assign audio = spk_level + tape_level + $signed(bt_audio) + sn_audio;
+// TREX: the levels and the sum are in trx/mbee_mix.v; the sum is 18 bits wide, limited later in trx/mbee_audio.v.
+mbee_mix mix
+(
+	.speaker (speaker),
+	.tape_on (tape_playing & tape_audio_en),
+	.cass_in (cass_in),
+	.bt_en   (beethoven_en),
+	.bt      (bt_audio),
+	.sn      (sn_audio),
+	.audio   (audio)
+);
 
 //--------------------------------------------------------------------------
 // I/O read mux - unmapped ports float high

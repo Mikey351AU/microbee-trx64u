@@ -21,7 +21,7 @@ trx/ and layer2_microbee.v - the glue to the TRX64 host, written for this projec
   - mbee_modem.v: a port of the core side and the FIFOs of the MEGA65 port's CORE/vhdl/modem.vhd (GPL v3);
   - mbee_mouse.v: the serial side of the MEGA65 port's mb_mouse.v (GPL v3);
   - mbee_afifo.v: a renamed copy of TRX64U MultiCore's cores/amiga/rtl/trx/trx_afifo.v (GPL-3.0-or-later);
-  - zxcpc_audio.v: the audio hand-over, an unchanged copy of TRX64U MultiCore's cores/zx/shared/zxcpc_audio.v (GPL-3.0-or-later).
+  - mbee_audio.v: the audio hand-over, changed from TRX64U MultiCore's cores/zx/shared/zxcpc_audio.v (GPL-3.0-or-later): wider input, soft limiter.
 
 app/lib - the core's application, written for this project, except:
   - sp0256.cc / sp0256.h: the SP0256-AL2 speech processor of the BeeTalker, ubee512's src/sp0256.c (Copyright (C) 2007-2016 uBee; the SP0256

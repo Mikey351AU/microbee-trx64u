@@ -3,7 +3,7 @@
 # Build: cores/microbee/mono/build_mono.tcl (Vivado's working directory host/).
 id           = "microbee"
 name         = "Microbee"
-version      = "0.4.5"
+version      = "0.4.7"
 contract     = 2
 app          = "blueprint"     # the core's own app, linked from cores/microbee/app/sdk.toml
 delivery     = "cfw"

@@ -29,12 +29,12 @@ The [user guide](docs/GUIDE.md) covers the ROMs, disks and tapes, settings, keyb
 
 ## What has been tested
 
-On a C64 Ultimate, over HDMI:
+On a C64 Ultimate, over HDMI and the analogue A/V output:
 
 - booting, BASIC, booting from A:, changing B:, writing to disks, the keyboard;
 - the Microbee joystick, the BeeThoven, the BeeTalker, the SN76489, the USB mouse, and the modem (telnet over DHCP).
 
-Not tested on the board: tapes, and the analogue A/V output.
+Not tested on the board: tapes.
 
 Known limits:
 

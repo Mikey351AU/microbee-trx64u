@@ -107,6 +107,6 @@ ay8910 ay
 );
 
 assign dout  = addrsel ? 8'h00 : (ay_dsel ? ay_dout : 8'hFF);
-assign audio = en ? {3'b000, ay_sound, 3'b000} : 16'd0;   // 0 .. 6120: the speaker is +-6000, and the sum is doubled later (mbee_core.v)
+assign audio = en ? {3'b000, ay_sound, 3'b000} : 16'd0;   // 0 .. 6120: trx/mbee_mix.v scales and centres it
 
 endmodule

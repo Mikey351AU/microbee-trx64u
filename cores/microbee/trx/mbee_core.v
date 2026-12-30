@@ -8,7 +8,7 @@
 // ROMs: the app writes boot0/1/2.rom through the ROM aperture (mbee_win -> the core's ioctl download). The app holds the machine in
 // reset (CTRL b0) while it loads them.
 // Picture: R, G, B to RGB565 into three frame buffers (mbee_pixw, 640 x 540, every line twice) through e_*; pix_color/pix_x/pix_y
-// carry only a black raster of the scaler's size. Sound: the speaker (and tape) sample through zxcpc_audio.
+// carry only a black raster of the scaler's size. Sound: the speaker (and tape) sample through mbee_audio.
 // Keyboard: the host's C64 matrix through mbee_keys (or-ed with the app's INJECT matrix).
 `timescale 1ns / 1ps
 module mbee_core #(
@@ -200,7 +200,7 @@ module mbee_core #(
     wire [15:0] cpu_pc, cpu_addr;
     wire        ce_pix, m_hs, m_vs, m_hb, m_vb;
     wire [7:0]  m_r, m_g, m_b;
-    wire signed [15:0] m_audio;
+    wire signed [17:0] m_audio;
     wire        disk_busy, tape_playing;
     wire [31:0] sd_lba0, sd_lba1, tape_lba;
     wire        sd_rd0, sd_wr0, sd_rd1, sd_wr1, tape_rd;
@@ -351,9 +351,9 @@ module mbee_core #(
     assign pix_y = dy;
 
     // ================================================================ sound
-    reg signed [15:0] mix_q = 16'sd0;
-    always @(posedge sys_clk) mix_q <= (m_audio + (tk_audio >>> 1)) <<< 1;   // the BeeTalker: +-3060 before the doubling
-    zxcpc_audio audio (.clk(sys_clk), .a_in(mix_q), .mute(hold_q), .mclk(mclk), .audio_l(audio_l), .audio_r(audio_r));
+    wire signed [17:0] mix_q;
+    mbee_mix_out mix_out (.clk(sys_clk), .machine(m_audio), .talker(tk_audio), .mix(mix_q));   // + the BeeTalker
+    mbee_audio audio (.clk(sys_clk), .a_in(mix_q), .mute(hold_q), .mclk(mclk), .audio_l(audio_l), .audio_r(audio_r));
 
     // ================================================================ status
     assign halted = hold_q & pw_quiet & dram_quiet;

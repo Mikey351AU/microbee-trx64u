@@ -69,6 +69,7 @@ The result must be exactly 36,864 bytes. All four are needed for every model, be
 | `512K DRAM (Premium 128K)` | `No`, `Yes` | next reset |
 | `Display` | `Colour`, `Amber`, `Green`, `White` | at once |
 | `SN76489 sound chip (Premium)` (Audio tab) | `Not fitted`, `Fitted` | at once |
+| `Volume` (Audio tab) | `0%` to `200%`, default `100%`; also SHIFT with + or - in the open menu | at once |
 | `Keyboard` (Input tab) | `Symbolic`, `Positional` | at once |
 | `Joystick` (Input tab) | `Off`, `Parallel port`, `Cursor keys + SPACE`, `W/A/S/D + SPACE` | at once |
 | `Parallel port` (Input tab) | `Nothing`, `BeeThoven`, `BeeTalker` | at once |
